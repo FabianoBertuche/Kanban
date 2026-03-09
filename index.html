@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KanbanFlow — Gestão de Tarefas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="auth-view" class="card auth-card">
+        <div class="brand">
+          <h1>KanbanFlow</h1>
+          <p>Organize sua equipe com uma experiência moderna e limpa.</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="tab active" data-tab="login">Entrar</button>
+          <button class="tab" data-tab="register">Criar conta</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label>Email
+            <input type="email" id="login-email" required placeholder="voce@empresa.com" />
+          </label>
+          <label>Senha
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </label>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <label>Nome completo
+            <input type="text" id="register-name" required placeholder="Maria Souza" />
+          </label>
+          <label>Email
+            <input type="email" id="register-email" required placeholder="voce@empresa.com" />
+          </label>
+          <label>Senha
+            <input type="password" id="register-password" required minlength="6" placeholder="mínimo 6 caracteres" />
+          </label>
+          <label>Nível de acesso
+            <select id="register-role" required>
+              <option value="member">Membro</option>
+              <option value="manager">Gerente</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </label>
+          <button type="submit">Criar conta</button>
+        </form>
+        <p id="auth-message" class="message"></p>
+      </section>
+
+      <section id="dashboard-view" class="hidden">
+        <header class="topbar card">
+          <div>
+            <h2>Painel da equipe</h2>
+            <p id="welcome-text"></p>
+          </div>
+          <div class="topbar-actions">
+            <button id="new-team-btn">Nova equipe</button>
+            <button id="new-project-btn">Novo projeto</button>
+            <button id="logout-btn" class="ghost">Sair</button>
+          </div>
+        </header>
+
+        <main class="layout">
+          <aside class="sidebar card">
+            <h3>Equipes</h3>
+            <ul id="teams-list"></ul>
+
+            <h3>Projetos</h3>
+            <ul id="projects-list"></ul>
+          </aside>
+
+          <section class="board-wrapper card">
+            <div class="board-header">
+              <div>
+                <h3 id="project-title">Selecione um projeto</h3>
+                <p id="project-meta"></p>
+              </div>
+              <button id="new-task-btn" class="hidden">Nova atividade</button>
+            </div>
+
+            <div id="board" class="board"></div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <dialog id="modal">
+      <form id="modal-form" method="dialog">
+        <h3 id="modal-title"></h3>
+        <div id="modal-fields"></div>
+        <menu>
+          <button value="cancel" class="ghost">Cancelar</button>
+          <button id="modal-submit" value="default">Salvar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <template id="task-template">
+      <article class="task-card">
+        <h4></h4>
+        <p class="description"></p>
+        <div class="chips"></div>
+        <div class="task-footer">
+          <select class="status-select">
+            <option value="todo">A fazer</option>
+            <option value="doing">Em andamento</option>
+            <option value="review">Revisão</option>
+            <option value="done">Concluído</option>
+          </select>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
